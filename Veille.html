@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille Technologique - Teillou Logan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <header>
+        <div class="titre">
+            <h1>Portfolio - Teillou Logan</h1>
+        </div>
+        <div class="titre">
+            <h1>Veille Technologique</h1>
+        </div>
+   
+        <nav>
+            <ul>
+                <a href="index.html">Accueil</a>
+                <a href="projet_comp.html">Projets</a>
+                <a href="Veille.html">Veille Technologique</a>
+            </ul>
+        </nav>
+    </header>
+    <script>
+        async function fetchRSS() {
+            const urls = [
+                "https://api.rss2json.com/v1/api.json?rss_url=https://www.cnil.fr/fr/rss.xml",
+                "https://api.rss2json.com/v1/api.json?rss_url=https://krebsonsecurity.com/feed/",
+            ];
+
+            const container = document.getElementById("rss-container");
+
+            for (const url of urls) {
+                try {
+                    const response = await fetch(url);
+                    const data = await response.json();
+
+                    // Create a section for each feed
+                    const section = document.createElement("section");
+                    section.innerHTML = `
+                        <h3>${data.feed.title}</h3>
+                        <ul>
+                            ${data.items.slice(0, 5).map(item => `
+                                <li>
+                                    <a href="${item.link}" target="_blank">${item.title}</a>
+                                    <p>${item.description}</p>
+                                    <small>Publié le : ${new Date(item.pubDate).toLocaleDateString()}</small>
+                                </li>
+                            `).join("")}
+                        </ul>
+                    `;
+                    container.appendChild(section);
+                } catch (error) {
+                    console.error("Erreur lors de la récupération du flux RSS :", error);
+                }
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", fetchRSS);
+    </script>
+</head>
+<body>
+    
+    <div class="container">
+        <section id="definition">
+            <h2>Qu'est-ce que la Veille Technologique ?</h2>
+            <p>La veille technologique est une activité qui consiste à surveiller en permanence les avancées et les nouveautés dans un domaine précis, ici l’informatique. Elle permet d’anticiper les évolutions, de comprendre les tendances actuelles et d’adapter ses compétences aux exigences du marché.</p>
+        </section>
+    
+        <section id="outil">
+            <h2>Outils de Veille Utilisés</h2>
+            <p>Pour assurer une veille technologique efficace, j'utilise principalement deux plateformes complémentaires :</p>
+        
+            <div class="outil-container">
+        
+                <div class="outil-item">
+                    <img src="img/icones/linkdin.png" alt="LinkedIn" class="outil-logo">
+                    <div>
+                        <strong>LinkedIn</strong> : Je suis plusieurs organisations et experts dans le domaine de la cybersécurité et du numérique, notamment :
+                        <ul>
+                            <li>
+                                <a href="https://www.linkedin.com/company/cnil/" target="_blank">La CNIL</a> (Commission Nationale de l’Informatique et des Libertés)
+                            </li>
+                            <li>
+                                <a href="https://www.linkedin.com/company/anssi-fr/" target="_blank">L’ANSSI</a> (Agence nationale de la sécurité des systèmes d'information)
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+        
+                <div class="outil-item">
+                    <img src="img/icones/dailydev.png" alt="daily.dev" class="outil-logo">
+                    <div>
+                        <strong>daily.dev</strong> : Extension navigateur qui centralise les meilleurs articles de développement web et de programmation à travers des sources fiables. Elle me permet de rester informé quotidiennement des nouveautés dans le monde du développement.
+                    </div>
+                </div>
+        
+            </div>
+        </section>
+    
+        <section id="rss-feeds">
+            <h2>Flux RSS Complémentaires</h2>
+            <p>En complément, je m'appuie sur différents flux RSS pour approfondir certains sujets techniques comme la sécurité informatique ou les langages de programmation.</p>
+            <div id="rss-container"></div>
+        </section>
+    </div>
+    
+    <footer>
+        <a>Portfolio de Teillou Logan - BTS SIO | Lycée Suzanne Valadon, Limoges</a>
+    </footer>
+</body>
+</html>
